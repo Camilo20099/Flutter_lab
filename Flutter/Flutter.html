@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flutter – Guía Completa</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,500;0,700;1,300&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="CSS/FlutterCSS.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─────────────────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+        <span class="brand-dot"></span>Flutter<span class="brand-accent">Docs</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <i class="bi bi-list"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#sdk">SDK</a></li>
+          <li class="nav-item"><a class="nav-link" href="#comandos">Comandos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#mobile">Mobile</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dart">Dart</a></li>
+          <li class="nav-item"><a class="nav-link" href="#widgets">Widgets</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stateful">Stateful</a></li>
+          <li class="nav-item"><a class="nav-link" href="#stateless">Stateless</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────────────────── -->
+  <header class="hero d-flex align-items-center" id="hero">
+    <div class="hero-grid-overlay"></div>
+    <div class="container position-relative z-1">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-7">
+          <p class="hero-eyebrow">Framework de código abierto · Google</p>
+          <h1 class="hero-title">¿Qué es<br><span class="hero-highlight">Flutter?</span></h1>
+          <p class="hero-desc">Flutter es el SDK de UI de Google para construir aplicaciones hermosas, compiladas nativamente para <strong>mobile, web, desktop y embedded</strong> desde una única base de código.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a href="#sdk" class="btn btn-flutter-primary">Explorar <i class="bi bi-arrow-down ms-1"></i></a>
+            <a href="https://flutter.dev" target="_blank" class="btn btn-flutter-outline">flutter.dev <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="hero-logo-wrap">
+            <svg viewBox="0 0 300 300" class="flutter-logo-svg" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="150,20 270,140 150,140" fill="#54C5F8" opacity="0.9"/>
+              <polygon points="150,140 270,140 210,200" fill="#29B6F6" opacity="0.85"/>
+              <polygon points="90,200 150,140 210,200 150,260" fill="#01579B"/>
+              <polygon points="90,200 150,260 120,290 60,230" fill="#084994"/>
+            </svg>
+            <div class="hero-ring ring-1"></div>
+            <div class="hero-ring ring-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ─── STATS BAR ─────────────────────────────────────────── -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="row text-center gy-3">
+        <div class="col-6 col-md-3 stat-item" data-count="1000000">
+          <span class="stat-num" id="stat0">0</span><span class="stat-suffix">+</span>
+          <p>Apps publicadas</p>
+        </div>
+        <div class="col-6 col-md-3 stat-item" data-count="3">
+          <span class="stat-num" id="stat1">0</span><span class="stat-suffix">M+</span>
+          <p>Desarrolladores</p>
+        </div>
+        <div class="col-6 col-md-3 stat-item" data-count="6">
+          <span class="stat-num" id="stat2">0</span><span class="stat-suffix"></span>
+          <p>Plataformas soportadas</p>
+        </div>
+        <div class="col-6 col-md-3 stat-item" data-count="60">
+          <span class="stat-num" id="stat3">0</span><span class="stat-suffix"> FPS</span>
+          <p>Rendimiento fluido</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SDK ───────────────────────────────────────────────── -->
+  <section class="section-block" id="sdk">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">01</span>
+        <h2>El <span class="accent">SDK</span> de Flutter</h2>
+        <p>SDK significa <em>Software Development Kit</em>. Flutter incluye todo lo que necesitas para desarrollar desde cero.</p>
+      </div>
+      <div class="row gy-4 mt-2">
+        <div class="col-md-6 col-lg-3">
+          <div class="card-feature">
+            <div class="cf-icon"><i class="bi bi-tools"></i></div>
+            <h4>Herramientas CLI</h4>
+            <p>El comando <code>flutter</code> permite crear, compilar, depurar y publicar desde la terminal.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card-feature">
+            <div class="cf-icon"><i class="bi bi-palette2"></i></div>
+            <h4>Motor de renderizado</h4>
+            <p>Skia / Impeller dibuja cada píxel directamente, sin depender del sistema operativo.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card-feature">
+            <div class="cf-icon"><i class="bi bi-box-seam"></i></div>
+            <h4>Biblioteca de Widgets</h4>
+            <p>Material 3 y Cupertino listos para usar. Más de 200 widgets incorporados.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="card-feature">
+            <div class="cf-icon"><i class="bi bi-plug"></i></div>
+            <h4>Plugins y pub.dev</h4>
+            <p>Acceso al ecosistema más grande de paquetes Dart/Flutter: más de 30 000 paquetes.</p>
+          </div>
+        </div>
+      </div>
+      <div class="sdk-architecture mt-5">
+        <h5 class="text-center mb-4 text-muted">Capas de la arquitectura Flutter</h5>
+        <div class="arch-layers">
+          <div class="arch-layer layer-app">App / Widget Layer</div>
+          <div class="arch-layer layer-framework">Flutter Framework (Dart)</div>
+          <div class="arch-layer layer-engine">Flutter Engine (C++)</div>
+          <div class="arch-layer layer-embedder">Platform Embedder</div>
+          <div class="arch-layer layer-os">Sistema Operativo (Android / iOS / Web…)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── COMANDOS ──────────────────────────────────────────── -->
+  <section class="section-block section-dark" id="comandos">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">02</span>
+        <h2>Comandos <span class="accent">esenciales</span></h2>
+        <p>Domina el CLI de Flutter para ser más productivo en tu día a día.</p>
+      </div>
+      <div class="row gy-4 mt-2">
+        <div class="col-lg-6">
+          <div class="cmd-group">
+            <h5><i class="bi bi-rocket-takeoff me-2"></i>Crear y ejecutar</h5>
+            <div class="cmd-block">
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter create mi_app</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter run</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter run -d chrome</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter run --release</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="cmd-group">
+            <h5><i class="bi bi-hammer me-2"></i>Build</h5>
+            <div class="cmd-block">
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter build apk</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter build apk --split-per-abi</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter build ios</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter build web</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="cmd-group">
+            <h5><i class="bi bi-box me-2"></i>Paquetes</h5>
+            <div class="cmd-block">
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter pub get</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter pub add provider</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter pub upgrade</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter pub outdated</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="cmd-group">
+            <h5><i class="bi bi-bug me-2"></i>Diagnóstico y testing</h5>
+            <div class="cmd-block">
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter doctor</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter analyze</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter test</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+              <div class="cmd-line"><span class="cmd-prompt">$</span><code>flutter clean</code><button class="btn-copy" title="Copiar"><i class="bi bi-clipboard"></i></button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MOBILE ────────────────────────────────────────────── -->
+  <section class="section-block" id="mobile">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">03</span>
+        <h2>Desarrollo <span class="accent">Mobile</span></h2>
+        <p>Flutter revoluciona el desarrollo móvil al compilar nativamente para Android e iOS desde un único código fuente.</p>
+      </div>
+      <div class="row align-items-center gy-5 mt-1">
+        <div class="col-lg-6">
+          <div class="mobile-feature-list">
+            <div class="mf-item">
+              <div class="mf-icon"><i class="bi bi-lightning-charge"></i></div>
+              <div>
+                <h5>Hot Reload &amp; Hot Restart</h5>
+                <p>Visualiza cambios en milisegundos sin reiniciar la app ni perder el estado.</p>
+              </div>
+            </div>
+            <div class="mf-item">
+              <div class="mf-icon"><i class="bi bi-phone"></i></div>
+              <div>
+                <h5>AOT Compilation</h5>
+                <p>Compilación ahead-of-time para Android e iOS: binarios nativos de alto rendimiento.</p>
+              </div>
+            </div>
+            <div class="mf-item">
+              <div class="mf-icon"><i class="bi bi-grid-1x2"></i></div>
+              <div>
+                <h5>Pixel-perfect UI</h5>
+                <p>Dibuja su propio canvas. Los widgets se ven idénticos en todos los dispositivos.</p>
+              </div>
+            </div>
+            <div class="mf-item">
+              <div class="mf-icon"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h5>Platform Channels</h5>
+                <p>Accede a APIs nativas (Bluetooth, cámara, sensores) mediante canales de plataforma.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="phone-mockup-wrap">
+            <div class="phone-mockup">
+              <div class="phone-screen">
+                <div class="app-bar">MiApp <i class="bi bi-three-dots-vertical"></i></div>
+                <div class="app-body">
+                  <div class="app-card">
+                    <div class="app-avatar"></div>
+                    <div class="app-text-lines">
+                      <div class="tl tl-wide"></div>
+                      <div class="tl tl-narrow"></div>
+                    </div>
+                  </div>
+                  <div class="app-card">
+                    <div class="app-avatar av2"></div>
+                    <div class="app-text-lines">
+                      <div class="tl tl-medium"></div>
+                      <div class="tl tl-narrow"></div>
+                    </div>
+                  </div>
+                  <div class="app-card">
+                    <div class="app-avatar av3"></div>
+                    <div class="app-text-lines">
+                      <div class="tl tl-wide"></div>
+                      <div class="tl tl-medium"></div>
+                    </div>
+                  </div>
+                  <div class="app-fab"><i class="bi bi-plus-lg"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── DART ──────────────────────────────────────────────── -->
+  <section class="section-block section-dart" id="dart">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">04</span>
+        <h2>El lenguaje <span class="accent">Dart</span></h2>
+        <p>Dart es el lenguaje de programación optimizado para cliente que impulsa Flutter. Tipado fuerte, compilación AOT &amp; JIT.</p>
+      </div>
+      <div class="row gy-4 mt-2">
+        <div class="col-lg-7">
+          <div class="code-window">
+            <div class="cw-header">
+              <span class="cw-dot red"></span><span class="cw-dot yellow"></span><span class="cw-dot green"></span>
+              <span class="cw-title">main.dart</span>
+            </div>
+            <pre class="cw-body"><code id="dartCode"><span class="c-kw">void</span> <span class="c-fn">main</span>() {
+  <span class="c-kw">var</span> saludo = <span class="c-str">'Hola Flutter!'</span>;
+  <span class="c-fn">print</span>(saludo);
+
+  <span class="c-kw">final</span> nums = [<span class="c-num">1</span>, <span class="c-num">2</span>, <span class="c-num">3</span>];
+  <span class="c-kw">var</span> dobles = nums.<span class="c-fn">map</span>((n) =&gt; n * <span class="c-num">2</span>).<span class="c-fn">toList</span>();
+
+  <span class="c-kw">for</span> (<span class="c-kw">var</span> d <span class="c-kw">in</span> dobles) {
+    <span class="c-fn">print</span>(d);
+  }
+}
+
+<span class="c-cm">// Clase con null safety</span>
+<span class="c-kw">class</span> <span class="c-cl">Usuario</span> {
+  <span class="c-kw">final</span> <span class="c-tp">String</span> nombre;
+  <span class="c-tp">int</span>? edad;  <span class="c-cm">// nullable</span>
+
+  <span class="c-cl">Usuario</span>({<span class="c-kw">required</span> <span class="c-kw">this</span>.nombre, <span class="c-kw">this</span>.edad});
+
+  <span class="c-tp">String</span> <span class="c-fn">presentarse</span>() =&gt;
+    <span class="c-str">'Soy </span><span class="c-istr">${nombre}</span><span class="c-str">, </span><span class="c-istr">${edad ?? "sin edad"}</span><span class="c-str">'</span>;
+}</code></pre>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="dart-features">
+            <div class="df-item">
+              <span class="df-badge">Null Safety</span>
+              <p>Evita errores de referencia nula en tiempo de compilación.</p>
+            </div>
+            <div class="df-item">
+              <span class="df-badge">Async / Await</span>
+              <p>Manejo elegante de operaciones asíncronas con <code>Future</code> y <code>Stream</code>.</p>
+            </div>
+            <div class="df-item">
+              <span class="df-badge">Extensiones</span>
+              <p>Agrega métodos a clases existentes sin subclasificar.</p>
+            </div>
+            <div class="df-item">
+              <span class="df-badge">Mixins</span>
+              <p>Reutiliza comportamientos entre clases de forma flexible.</p>
+            </div>
+            <div class="df-item">
+              <span class="df-badge">Genéricos</span>
+              <p>Código type-safe y reutilizable con parámetros de tipo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WIDGETS ───────────────────────────────────────────── -->
+  <section class="section-block" id="widgets">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">05</span>
+        <h2>¿Qué son los <span class="accent">Widgets</span>?</h2>
+        <p>En Flutter <strong>todo es un Widget</strong>: botones, textos, imágenes, layouts, animaciones e incluso el tema de la app.</p>
+      </div>
+      <div class="row gy-4 mt-1">
+        <div class="col-lg-8">
+          <div class="widget-tree">
+            <h6 class="mb-3 text-muted">Árbol de Widgets típico</h6>
+            <div class="wt-node wt-root">
+              <i class="bi bi-phone me-2"></i>MaterialApp
+              <div class="wt-children">
+                <div class="wt-node">
+                  <i class="bi bi-layout-sidebar me-2"></i>Scaffold
+                  <div class="wt-children">
+                    <div class="wt-node">
+                      <i class="bi bi-bar-chart-steps me-2"></i>AppBar → <code>Text('Título')</code>
+                    </div>
+                    <div class="wt-node">
+                      <i class="bi bi-grid me-2"></i>Column
+                      <div class="wt-children">
+                        <div class="wt-node wt-leaf"><i class="bi bi-card-text me-1"></i>Text</div>
+                        <div class="wt-node wt-leaf"><i class="bi bi-image me-1"></i>Image</div>
+                        <div class="wt-node wt-leaf"><i class="bi bi-hand-index me-1"></i>ElevatedButton</div>
+                      </div>
+                    </div>
+                    <div class="wt-node wt-fab">
+                      <i class="bi bi-plus-circle me-2"></i>FloatingActionButton
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="widget-categories">
+            <h6 class="mb-3 text-muted">Categorías</h6>
+            <div class="wc-chip wc-layout"><i class="bi bi-grid-3x3-gap me-1"></i>Layout</div>
+            <div class="wc-chip wc-text"><i class="bi bi-type me-1"></i>Text &amp; Style</div>
+            <div class="wc-chip wc-input"><i class="bi bi-ui-radios me-1"></i>Input</div>
+            <div class="wc-chip wc-anim"><i class="bi bi-stars me-1"></i>Animación</div>
+            <div class="wc-chip wc-nav"><i class="bi bi-signpost-split me-1"></i>Navegación</div>
+            <div class="wc-chip wc-async"><i class="bi bi-arrow-repeat me-1"></i>Async</div>
+            <div class="wc-chip wc-paint"><i class="bi bi-brush me-1"></i>Painting</div>
+            <div class="wc-chip wc-scroll"><i class="bi bi-arrows-collapse me-1"></i>Scroll</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATEFUL ──────────────────────────────────────────── -->
+  <section class="section-block section-dark" id="stateful">
+    <div class="container">
+      <div class="section-header light">
+        <span class="section-tag">06</span>
+        <h2><span class="accent">StatefulWidget</span></h2>
+        <p>Un widget que mantiene estado mutable. Cuando el estado cambia, Flutter reconstruye la UI automáticamente.</p>
+      </div>
+      <div class="row gy-4 mt-2">
+        <div class="col-lg-7">
+          <div class="code-window">
+            <div class="cw-header">
+              <span class="cw-dot red"></span><span class="cw-dot yellow"></span><span class="cw-dot green"></span>
+              <span class="cw-title">counter_widget.dart</span>
+            </div>
+            <pre class="cw-body"><code><span class="c-kw">class</span> <span class="c-cl">ContadorWidget</span> <span class="c-kw">extends</span> <span class="c-cl">StatefulWidget</span> {
+  <span class="c-kw">const</span> <span class="c-cl">ContadorWidget</span>({<span class="c-kw">super</span>.key});
+
+  <span class="c-cm">// Crea el objeto State asociado</span>
+  <span class="c-tp">@override</span>
+  <span class="c-cl">State</span>&lt;<span class="c-cl">ContadorWidget</span>&gt; <span class="c-fn">createState</span>() =&gt;
+      _<span class="c-cl">ContadorWidgetState</span>();
+}
+
+<span class="c-kw">class</span> _<span class="c-cl">ContadorWidgetState</span> <span class="c-kw">extends</span> <span class="c-cl">State</span>&lt;<span class="c-cl">ContadorWidget</span>&gt; {
+  <span class="c-tp">int</span> _contador = <span class="c-num">0</span>;   <span class="c-cm">// estado mutable</span>
+
+  <span class="c-kw">void</span> <span class="c-fn">_incrementar</span>() {
+    <span class="c-fn">setState</span>(() {    <span class="c-cm">// notifica al framework</span>
+      _contador++;
+    });
+  }
+
+  <span class="c-tp">@override</span>
+  <span class="c-cl">Widget</span> <span class="c-fn">build</span>(<span class="c-cl">BuildContext</span> context) {
+    <span class="c-kw">return</span> <span class="c-cl">Column</span>(
+      children: [
+        <span class="c-cl">Text</span>(<span class="c-str">'Contador: </span><span class="c-istr">$_contador</span><span class="c-str">'</span>),
+        <span class="c-cl">ElevatedButton</span>(
+          onPressed: _incrementar,
+          child: <span class="c-kw">const</span> <span class="c-cl">Text</span>(<span class="c-str">'+'</span>),
+        ),
+      ],
+    );
+  }
+}</code></pre>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="lifecycle-card">
+            <h6 class="mb-3">Ciclo de vida</h6>
+            <div class="lc-step active"><span class="lc-num">1</span><div><strong>createState()</strong><p>Crea el objeto State.</p></div></div>
+            <div class="lc-arrow"><i class="bi bi-arrow-down"></i></div>
+            <div class="lc-step"><span class="lc-num">2</span><div><strong>initState()</strong><p>Inicializa recursos, streams, controladores.</p></div></div>
+            <div class="lc-arrow"><i class="bi bi-arrow-down"></i></div>
+            <div class="lc-step"><span class="lc-num">3</span><div><strong>build()</strong><p>Construye el árbol de widgets.</p></div></div>
+            <div class="lc-arrow"><i class="bi bi-arrow-down"></i></div>
+            <div class="lc-step"><span class="lc-num">4</span><div><strong>setState()</strong><p>Marca el estado como sucio → rebuild.</p></div></div>
+            <div class="lc-arrow"><i class="bi bi-arrow-down"></i></div>
+            <div class="lc-step"><span class="lc-num">5</span><div><strong>dispose()</strong><p>Libera recursos al desmontar el widget.</p></div></div>
+          </div>
+          <div class="use-when mt-3">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            <span>Úsalo cuando necesites <strong>estado interno cambiante</strong>: formularios, contadores, animaciones, timers.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── STATELESS ─────────────────────────────────────────── -->
+  <section class="section-block" id="stateless">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">07</span>
+        <h2><span class="accent">StatelessWidget</span></h2>
+        <p>Un widget inmutable que no guarda estado interno. Se construye una vez y solo se reconstruye si su padre cambia.</p>
+      </div>
+      <div class="row gy-4 mt-2">
+        <div class="col-lg-7">
+          <div class="code-window">
+            <div class="cw-header">
+              <span class="cw-dot red"></span><span class="cw-dot yellow"></span><span class="cw-dot green"></span>
+              <span class="cw-title">greeting_card.dart</span>
+            </div>
+            <pre class="cw-body"><code><span class="c-kw">class</span> <span class="c-cl">TarjetaBienvenida</span> <span class="c-kw">extends</span> <span class="c-cl">StatelessWidget</span> {
+  <span class="c-kw">final</span> <span class="c-tp">String</span> nombre;
+  <span class="c-kw">final</span> <span class="c-tp">Color</span> color;
+
+  <span class="c-kw">const</span> <span class="c-cl">TarjetaBienvenida</span>({
+    <span class="c-kw">super</span>.key,
+    <span class="c-kw">required</span> <span class="c-kw">this</span>.nombre,
+    <span class="c-kw">this</span>.color = <span class="c-cl">Colors</span>.blue,
+  });
+
+  <span class="c-tp">@override</span>
+  <span class="c-cl">Widget</span> <span class="c-fn">build</span>(<span class="c-cl">BuildContext</span> context) {
+    <span class="c-kw">return</span> <span class="c-cl">Card</span>(
+      color: color.<span class="c-fn">withOpacity</span>(<span class="c-num">0.1</span>),
+      child: <span class="c-cl">Padding</span>(
+        padding: <span class="c-kw">const</span> <span class="c-cl">EdgeInsets</span>.<span class="c-fn">all</span>(<span class="c-num">16</span>),
+        child: <span class="c-cl">Text</span>(
+          <span class="c-str">'¡Bienvenido, </span><span class="c-istr">$nombre</span><span class="c-str">!'</span>,
+          style: <span class="c-cl">TextStyle</span>(
+            color: color,
+            fontSize: <span class="c-num">18</span>,
+            fontWeight: <span class="c-cl">FontWeight</span>.bold,
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="stateless-info">
+            <div class="si-card">
+              <i class="bi bi-lightning me-2"></i>
+              <div>
+                <strong>Rendimiento óptimo</strong>
+                <p>Flutter puede optimizar y cachear widgets inmutables.</p>
+              </div>
+            </div>
+            <div class="si-card">
+              <i class="bi bi-arrow-down-up me-2"></i>
+              <div>
+                <strong>Props desde el padre</strong>
+                <p>Recibe datos mediante parámetros del constructor (<em>props</em>).</p>
+              </div>
+            </div>
+            <div class="si-card">
+              <i class="bi bi-recycle me-2"></i>
+              <div>
+                <strong>Alta reutilización</strong>
+                <p>Ideal para componentes de presentación puros.</p>
+              </div>
+            </div>
+          </div>
+          <div class="comparison-table mt-4">
+            <table class="table table-sm">
+              <thead>
+                <tr><th></th><th>Stateless</th><th>Stateful</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Estado interno</td><td><i class="bi bi-x-circle text-danger"></i></td><td><i class="bi bi-check-circle text-success"></i></td></tr>
+                <tr><td>setState()</td><td><i class="bi bi-x-circle text-danger"></i></td><td><i class="bi bi-check-circle text-success"></i></td></tr>
+                <tr><td>Ciclo de vida</td><td>Solo build</td><td>Completo</td></tr>
+                <tr><td>Rendimiento</td><td>Mayor</td><td>Normal</td></tr>
+                <tr><td>Inmutable</td><td><i class="bi bi-check-circle text-success"></i></td><td><i class="bi bi-x-circle text-danger"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row align-items-center gy-3">
+        <div class="col-md-4">
+          <div class="footer-brand">
+            <span class="brand-dot"></span>Flutter<span class="brand-accent">Docs</span>
+          </div>
+          <p class="footer-sub">Guía informativa sobre Flutter &amp; Dart.</p>
+        </div>
+        <div class="col-md-4 text-center">
+          <p class="footer-links">
+            <a href="https://flutter.dev" target="_blank">flutter.dev</a> ·
+            <a href="https://dart.dev" target="_blank">dart.dev</a> ·
+            <a href="https://pub.dev" target="_blank">pub.dev</a>
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <p class="footer-copy">Creado con ❤️ para la comunidad Flutter</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de copiado -->
+  <div id="copyToast" class="copy-toast"><i class="bi bi-clipboard-check me-2"></i>¡Copiado!</div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Custom JS -->
+  <script src="app.js"></script>
+</body>
+</html>
